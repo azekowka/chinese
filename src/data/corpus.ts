@@ -7,6 +7,7 @@ import { FILL_ITEMS, FIX_ITEMS, BUILD_ITEMS } from "./drills";
 import { LISTENING_ITEMS, DIALOGUES } from "./listening";
 import { PASSAGES, SIGNS } from "./reading";
 import { RADICALS } from "./radicals";
+import { BASIC_STROKES, STROKE_RULES, LIUSHU, LAYOUTS } from "./strokes";
 import { YIBU_ITEMS, SANDHI_ITEMS, NEUTRAL_WORDS, ERHUA } from "./pinyin";
 import { TRAPS } from "./traps";
 import { ORAL_QUESTIONS } from "./oral";
@@ -42,7 +43,21 @@ export function corpusItems(): CorpusItem[] {
   for (const d of DIALOGUES) for (const l of d.lines) add(l.zh, "sentence", `Listening dialogue ${d.id}`);
   for (const p of PASSAGES) for (const s of p.text.split(/[。!?]/).filter((x) => hanOnly(x))) add(s, "sentence", `Reading ${p.id}`);
   for (const s of SIGNS) add(s.word, "word", "Reading: signs");
-  for (const r of RADICALS) for (const e of r.examples) add(e, "char", "Flashcards (radicals)");
+  for (const r of RADICALS) {
+    add(r.radical, "char", "Flashcards (radicals)");
+    for (const e of r.examples) add(e, "char", "Flashcards (radicals)");
+  }
+  // character theory (Writing → Theory: stroke names, rules, 六书 quiz, layouts)
+  for (const st of BASIC_STROKES) {
+    add(st.name, "word", "Writing theory (stroke names)");
+    for (const e of st.examples) add(e, "char", "Writing theory (strokes)");
+  }
+  for (const r of STROKE_RULES) for (const e of sentences(r.example.replace(/[,，()（）]/g, "/"))) add(e, "char", "Writing theory (stroke-order rules)");
+  for (const l of LIUSHU) {
+    add(l.category, "word", "Writing theory (六书)");
+    add(l.examplesText, "char", "Writing theory (六书)");
+  }
+  for (const l of LAYOUTS) for (const e of l.examples.split(/\s+/)) add(e, "char", "Writing theory (layouts)");
   for (const y of YIBU_ITEMS) add(y.phrase, "word", "Pinyin: 一/不");
   for (const s of SANDHI_ITEMS) add(s.phrase, "word", "Pinyin: 3+3 sandhi");
   for (const n of NEUTRAL_WORDS) add(n.word, "word", "Pinyin: neutral tone");

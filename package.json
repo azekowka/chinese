@@ -8,6 +8,7 @@
     "prebuild": "tsx scripts/copy-hanzi.ts",
     "build": "next build",
     "start": "next start",
+    "fetch-courseware": "tsx scripts/fetch-courseware.ts",
     "ingest": "tsx scripts/ingest.ts",
     "review": "tsx scripts/review.ts",
     "test": "vitest run",

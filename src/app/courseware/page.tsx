@@ -20,6 +20,8 @@ export default function CoursewarePage() {
             the sub-folders <code>class ppts/</code> and <code>useful stuff for final from teacher/</code>), then run:
           </p>
           <pre className="mt-2 overflow-x-auto rounded bg-slate-900 p-2 text-sm text-slate-100">npm run ingest</pre>
+          <p className="mt-2 text-sm">Files in a Google Drive folder shared as &quot;Anyone with the link&quot;? Download them first with:</p>
+          <pre className="mt-2 overflow-x-auto rounded bg-slate-900 p-2 text-sm text-slate-100">npm run fetch-courseware -- &quot;&lt;folder link&gt;&quot;</pre>
           <p className="mt-2 text-sm">Expected files:</p>
           <ul className="muted mt-1 list-disc pl-5 text-xs">
             {KNOWN_FILES.map((k) => (

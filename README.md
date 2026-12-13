@@ -5,6 +5,7 @@ A local study app for the CLC1101 Introductory Chinese final, covering Lessons 1
 ## For the student
 
 - Copy the downloaded Blackboard files into `courseware/` (keep the subfolder names from 1A).
+  Or, if they are in a Google Drive folder shared as "Anyone with the link": `npm run fetch-courseware -- "<folder link>"` downloads them there for you.
 - `npm install`, then `npm run ingest`, then `npm run dev`, then open http://localhost:3000 in Chrome.
 - After adding or replacing any courseware file, run `npm run ingest` again.
 - Phone (optional): `npm run dev -- -H 0.0.0.0`, then open `http://<laptop IP>:3000` on a phone on the same Wi-Fi.
@@ -16,6 +17,7 @@ A local study app for the CLC1101 Introductory Chinese final, covering Lessons 1
 | Command | What it does |
 |---|---|
 | `npm install` | Install dependencies |
+| `npm run fetch-courseware -- "<Drive folder link>"` | Download a publicly shared Google Drive folder into `courseware/` (PDF/PPTX only, keeps subfolders, skips identical duplicates, safe to re-run). The link is never stored in the repo |
 | `npm run ingest` | Index `courseware/` (PPTX/PDF text, notes, images and audio). Writes `data/courseware-index.json` and refreshes the auto part of `DATA_REVIEW.md` |
 | `npm run dev` | Start the app at http://localhost:3000 (copies the hanzi-writer stroke data into `public/hanzi/` first) |
 | `npm test` | Run the Vitest QA suite. It also refreshes `DATA_REVIEW.md` |

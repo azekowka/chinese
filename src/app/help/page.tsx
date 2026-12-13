@@ -8,7 +8,8 @@ export default function HelpPage() {
         <h2 className="font-bold">Setup</h2>
         <ol className="list-decimal space-y-1 pl-5">
           <li>
-            Copy the downloaded Blackboard files into <code>courseware/</code> (keep the subfolder names).
+            Copy the downloaded Blackboard files into <code>courseware/</code> (keep the subfolder names). If they are in a Google Drive folder
+            shared as &quot;Anyone with the link&quot;, <code>npm run fetch-courseware -- &quot;&lt;folder link&gt;&quot;</code> downloads them for you.
           </li>
           <li>
             <code>npm install</code>, then <code>npm run ingest</code>, then <code>npm run dev</code>, then open http://localhost:3000 in Chrome.
