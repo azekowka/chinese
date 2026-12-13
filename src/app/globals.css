@@ -3,12 +3,33 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  /* strong ease-out for UI feedback (emil-design-eng); never ease-in */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* hairline + soft shadow instead of a hard 1px border */
+  --surface-shadow: 0 0 0 1px rgb(15 23 42 / 0.07), 0 1px 2px rgb(15 23 42 / 0.05), 0 2px 6px -2px rgb(15 23 42 / 0.05);
+  --surface-shadow-raised: 0 0 0 1px rgb(15 23 42 / 0.08), 0 4px 12px -2px rgb(15 23 42 / 0.12), 0 12px 32px -8px rgb(15 23 42 / 0.16);
   --font-zh: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", "Source Han Sans SC", sans-serif;
   --font-kai: "KaiTi", "STKaiti", "Kaiti SC", "AR PL UKai CN", "PingFang SC", "Microsoft YaHei", serif;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
+}
+.dark {
+  --surface-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.4);
+  --surface-shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.1), 0 8px 24px -4px rgb(0 0 0 / 0.6);
+}
+h1,
+h2 {
+  letter-spacing: -0.02em;
+}
+/* counters, timers, scores: digits must not jitter as they change */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+/* long explanatory text */
+.prose-w {
+  max-width: 65ch;
 }
 body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, var(--font-zh);
@@ -20,27 +41,107 @@ body {
   font-family: var(--font-kai);
 }
 
-/* buttons */
-.btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition hover:bg-slate-50 active:scale-[0.98] disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700;
+@layer components {
+  /* buttons: press feedback via transform only, exact properties, fast ease-out */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-white px-3 py-2 text-sm font-medium text-slate-800 select-none disabled:opacity-50 dark:bg-slate-800 dark:text-slate-100;
+    box-shadow: var(--surface-shadow);
+    transition-property: transform, background-color, color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover:not(:disabled) {
+    @apply bg-slate-50 dark:bg-slate-700;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    @apply bg-red-700 text-white dark:bg-red-700;
+    box-shadow: 0 0 0 1px rgb(127 29 29 / 0.5), 0 1px 2px rgb(127 29 29 / 0.25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-red-800 dark:bg-red-600;
+  }
+  /* selected tab / toggle: quiet, so the one real primary action stands out */
+  .btn-on {
+    @apply bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900;
+    box-shadow: 0 0 0 1px rgb(15 23 42 / 0.9);
+  }
+  .btn-on:hover:not(:disabled) {
+    @apply bg-slate-800 dark:bg-white;
+  }
+  .btn-sm {
+    @apply min-h-9 px-2.5 py-1 text-xs;
+  }
+  /* text inputs and selects */
+  .field {
+    @apply rounded-lg bg-white text-slate-900 outline-none dark:bg-slate-900 dark:text-slate-100;
+    box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.15);
+    transition: box-shadow 150ms var(--ease-out);
+  }
+  .dark .field {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+  }
+  .field:focus-visible {
+    box-shadow: inset 0 0 0 1px rgb(185 28 28 / 0.7), 0 0 0 3px rgb(185 28 28 / 0.15);
+  }
+  /* keyboard focus is always visible on tappable things */
+  .btn:focus-visible,
+  .pressable:focus-visible {
+    outline: 2px solid rgb(185 28 28 / 0.6);
+    outline-offset: 2px;
+  }
+  /* any other tappable surface (answer options, tiles, deck cards) */
+  .pressable {
+    transition-property: transform, background-color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pressable:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .card {
+    @apply rounded-xl bg-white p-4 dark:bg-slate-900;
+    box-shadow: var(--surface-shadow);
+  }
+  /* frequently-tapped glosses: raised surface, no animation (seen tens of times a session) */
+  .raised {
+    box-shadow: var(--surface-shadow-raised);
+  }
+  /* popovers grow from their trigger (top-right), enter only — no exit delay */
+  .popover {
+    box-shadow: var(--surface-shadow-raised);
+    transform-origin: var(--origin, top right);
+    transition:
+      opacity 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-slate-300 px-2 py-0.5 text-xs dark:border-slate-600;
+  }
+  .muted {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+  h1.page {
+    @apply mb-4 text-2xl font-bold;
+  }
 }
-.btn-primary {
-  @apply border-red-700 bg-red-700 text-white hover:bg-red-800 dark:border-red-600 dark:bg-red-700 dark:hover:bg-red-600;
-}
-.btn-sm {
-  @apply min-h-9 px-2 py-1 text-xs;
-}
-.card {
-  @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900;
-}
-.chip {
-  @apply inline-flex items-center rounded-full border border-slate-300 px-2 py-0.5 text-xs dark:border-slate-600;
-}
-.muted {
-  @apply text-slate-500 dark:text-slate-400;
-}
-h1.page {
-  @apply mb-4 text-2xl font-bold;
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled),
+  .pressable:active:not(:disabled) {
+    transform: none;
+  }
+  .popover {
+    transform: none !important;
+  }
 }
 
 @media print {

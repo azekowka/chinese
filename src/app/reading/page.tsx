@@ -35,7 +35,7 @@ export default function ReadingPage() {
         {passages.map((x) => (
           <button
             key={x.id}
-            className={`btn ${!signs && sel === x.id ? "btn-primary" : ""}`}
+            className={`btn ${!signs && sel === x.id ? "btn-on" : ""}`}
             onClick={() => {
               setSigns(false);
               setSel(x.id);
@@ -44,7 +44,7 @@ export default function ReadingPage() {
             <span className="zh">{x.title}</span>
           </button>
         ))}
-        <button className={`btn ${signs ? "btn-primary" : ""}`} onClick={() => setSigns(true)}>
+        <button className={`btn ${signs ? "btn-on" : ""}`} onClick={() => setSigns(true)}>
           🪧 Signs &amp; labels
         </button>
       </div>

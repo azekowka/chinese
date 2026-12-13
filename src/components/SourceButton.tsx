@@ -24,7 +24,7 @@ export function SourceButton({ zh, lesson }: { zh?: string; lesson?: number | nu
         📖 Source
       </button>
       {open && (
-        <div className="absolute right-0 z-20 mt-1 w-72 max-w-[85vw] rounded-lg border border-slate-200 bg-white p-2 text-left text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900">
+        <div className="popover absolute right-0 z-20 mt-1 w-72 max-w-[85vw] rounded-lg bg-white p-2 text-left text-sm dark:bg-slate-900">
           <div className="mb-1 flex items-center justify-between">
             <span className="zh font-semibold">{zh.length > 16 ? zh.slice(0, 16) + "…" : zh}</span>
             <button className="btn btn-sm" onClick={() => setOpen(false)}>

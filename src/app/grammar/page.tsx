@@ -39,7 +39,7 @@ export default function GrammarPage() {
             ["patterns", "📘 Patterns reference"],
           ] as [Tab, string][]
         ).map(([t, label]) => (
-          <button key={t} className={`btn ${tab === t ? "btn-primary" : ""}`} onClick={() => setTab(t)}>
+          <button key={t} className={`btn ${tab === t ? "btn-on" : ""}`} onClick={() => setTab(t)}>
             {label}
           </button>
         ))}

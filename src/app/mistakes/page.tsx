@@ -1,4 +1,5 @@
 "use client";
+import { plural } from "@/lib/plural";
 import { useMemo, useState } from "react";
 import { clearMistake, useProgress } from "@/lib/store";
 import { QuestionRunner, describe } from "@/components/QuestionRunner";
@@ -29,13 +30,13 @@ export default function MistakesPage() {
         <>
           <div className="mb-3 flex flex-wrap gap-1">
             {["all", ...modules].map((m) => (
-              <button key={m} className={`btn btn-sm ${module === m ? "btn-primary" : ""}`} onClick={() => setModule(m)}>
+              <button key={m} className={`btn btn-sm ${module === m ? "btn-on" : ""}`} onClick={() => setModule(m)}>
                 {m} ({m === "all" ? list.length : list.filter((x) => x.module === m).length})
               </button>
             ))}
           </div>
           <button className="btn btn-primary mb-3" onClick={() => setRunning(true)}>
-            ▶️ Drill these {chosen.length} misses
+            ▶️ Drill {chosen.length === 1 ? "this miss" : `these ${chosen.length} misses`}
           </button>
           <ul className="card divide-y divide-slate-200 dark:divide-slate-700">
             {chosen.map((m) => (

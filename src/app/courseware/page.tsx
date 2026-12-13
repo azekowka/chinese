@@ -1,4 +1,5 @@
 "use client";
+import { plural } from "@/lib/plural";
 import Link from "next/link";
 import { useCourseware, slideHref } from "@/lib/courseware/client";
 import { GROUP_LABEL, GROUP_ORDER, KNOWN_FILES } from "@/lib/courseware/catalog";
@@ -36,8 +37,8 @@ export default function CoursewarePage() {
     <div>
       <h1 className="page">📚 Courseware library</h1>
       <p className="muted mb-3 text-sm">
-        Indexed {new Date(index.generatedAt).toLocaleString()} · {index.files.length} files · {index.pages.length} slides/pages ·{" "}
-        {index.files.reduce((n, f) => n + f.audioCount, 0)} audio clips. Slides are read-only reference; drills come from the teacher&apos;s review sheets.
+        Indexed {new Date(index.generatedAt).toLocaleString()} · {plural(index.files.length, "file")} · {plural(index.pages.length, "slide/page", "slides/pages")} ·{" "}
+        {plural(index.files.reduce((n, f) => n + f.audioCount, 0), "audio clip")}. Slides are read-only reference; drills come from the teacher&apos;s review sheets.
       </p>
       {index.missing.length > 0 && (
         <div className="card mb-3 border-amber-300 bg-amber-50 text-sm dark:border-amber-800 dark:bg-amber-950">

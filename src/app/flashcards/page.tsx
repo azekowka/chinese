@@ -1,4 +1,5 @@
 "use client";
+import { plural } from "@/lib/plural";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { baseDecks, customDeck, type Card, type Deck } from "@/lib/cards";
 import { getProgress, recordAnswer, update, useProgress } from "@/lib/store";
@@ -40,7 +41,7 @@ export default function FlashcardsPage() {
             ["audio", "Audio → meaning (listening)"],
           ] as [Direction, string][]
         ).map(([d, label]) => (
-          <button key={d} className={`btn btn-sm ${dir === d ? "btn-primary" : ""}`} onClick={() => setDir(d)}>
+          <button key={d} className={`btn btn-sm ${dir === d ? "btn-on" : ""}`} onClick={() => setDir(d)}>
             {label}
           </button>
         ))}
@@ -51,10 +52,10 @@ export default function FlashcardsPage() {
           const fresh = d.cards.filter((c) => !p.cards[c.id]).length;
           const mastered = d.cards.filter((c) => isMastered(p.cards[c.id])).length;
           return (
-            <button key={d.id} onClick={() => setDeckId(d.id)} className="card min-w-0 text-left hover:border-red-400">
+            <button key={d.id} onClick={() => setDeckId(d.id)} className="card pressable min-w-0 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60">
               <div className="font-semibold">{d.title}</div>
               <div className="muted text-sm">
-                {d.cards.length} cards · {due} due · {fresh} new · {mastered} mastered
+                {plural(d.cards.length, "card")} · {due} due · {fresh} new · {mastered} mastered
               </div>
               <div className="zh mt-1 truncate text-lg">{d.cards.slice(0, 12).map((c) => c.front).join(" ")}</div>
             </button>

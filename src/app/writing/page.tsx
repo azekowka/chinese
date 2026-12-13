@@ -1,4 +1,5 @@
 "use client";
+import { plural } from "@/lib/plural";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ALL_WRITING, WRITING_CHARS, BONUS_CHARS } from "@/data/writingChars";
 import { STROKE_RULES, BASIC_STROKES, STROKE_DEFINITION, STROKE_SEQUENCES, LIUSHU, LAYOUTS, ANATOMY_EXAMPLE } from "@/data/strokes";
@@ -87,7 +88,7 @@ export default function WritingPage() {
             ["recall", "🧠 Recall"],
           ] as [Mode, string][]
         ).map(([m, label]) => (
-          <button key={m} className={`btn ${mode === m ? "btn-primary" : ""}`} onClick={() => setMode(m)}>
+          <button key={m} className={`btn ${mode === m ? "btn-on" : ""}`} onClick={() => setMode(m)}>
             {label}
           </button>
         ))}
@@ -185,7 +186,7 @@ function Trace({ char }: { char: string }) {
       <HanziBox ref={box} char={char} mode="trace" size={280} onMistake={setM} onComplete={(n) => setDone(n)} />
       <div className="mt-2 flex items-center justify-center gap-3">
         <span className="text-sm">Mistakes: {m}</span>
-        {done !== null && <span className="font-semibold">Done ✅ ({done} mistakes)</span>}
+        {done !== null && <span className="font-semibold">Done ✅ ({plural(done, "mistake")})</span>}
         <button
           className="btn btn-sm"
           onClick={() => {

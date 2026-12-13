@@ -46,10 +46,10 @@ export default function Home() {
     <div className="space-y-4">
       <section className="card flex flex-wrap items-center gap-3">
         <div className="flex-1">
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-2xl font-bold tracking-tight">
             CLC1101 Final Trainer <span className="zh">加油!</span>
           </h1>
-          <p className="muted text-sm">Lessons 1–5 · writing, reading, listening (+ oral). Everything here comes from your teacher&apos;s review sheets.</p>
+          <p className="muted prose-w text-sm">Lessons 1–5 · writing, reading, listening (+ oral). Everything here comes from your teacher&apos;s review sheets.</p>
         </div>
         <div className="text-right">
           <div className="muted text-xs uppercase">Exam: tomorrow</div>
@@ -62,7 +62,7 @@ export default function Home() {
               type="datetime-local"
               value={examLocal ?? ""}
               onChange={(e) => setSettings({ examTime: e.target.value || null })}
-              className="rounded border border-slate-300 bg-transparent px-1 dark:border-slate-600"
+              className="tnum rounded-md bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800"
             />
           </label>
         </div>
@@ -83,7 +83,7 @@ export default function Home() {
 
       <section className="card">
         <h2 className="mb-2 text-lg font-bold">Tonight&apos;s Plan (Asia/Shanghai)</h2>
-        <ol className="space-y-2">
+        <ol className="-mx-2 divide-y divide-slate-100 dark:divide-slate-800">
           {PLAN.map((b) => {
             const current = b.from.includes(":") && mins >= toMin(b.from) && mins < toMin(b.to);
             const morning = b.from === "Morning" && mins >= 5 * 60 && mins < 12 * 60;
@@ -91,16 +91,16 @@ export default function Home() {
             return (
               <li
                 key={b.block}
-                className={`flex flex-wrap items-center gap-2 rounded-lg border p-2 ${
-                  on ? "border-red-500 bg-red-50 dark:bg-red-950" : "border-slate-200 dark:border-slate-700"
+                className={`flex flex-wrap items-center gap-x-3 gap-y-0.5 rounded-lg px-2 py-2.5 ${
+                  on ? "bg-red-50 shadow-[inset_3px_0_0_rgb(185_28_28)] dark:bg-red-950/50" : ""
                 }`}
               >
-                <span className="w-28 shrink-0 font-mono text-sm">
+                <span className="tnum muted w-full shrink-0 text-xs sm:w-28 sm:text-sm">
                   {b.from}–{b.to}
                 </span>
                 <span className="flex-1">
                   <span className="font-semibold">{b.block}</span>
-                  {on && <span className="chip ml-2 border-red-500 text-red-700 dark:text-red-300">NOW</span>}
+                  {on && <span className="ml-2 rounded-full bg-red-700 px-1.5 py-0.5 align-middle text-[10px] font-bold tracking-wide text-white">NOW</span>}
                   <span className="muted block text-sm">{b.goal}</span>
                 </span>
                 <Link href={b.href} className={`btn btn-sm ${on ? "btn-primary" : ""}`}>

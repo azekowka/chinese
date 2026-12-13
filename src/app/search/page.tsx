@@ -1,4 +1,5 @@
 "use client";
+import { plural } from "@/lib/plural";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useCourseware, slideHref } from "@/lib/courseware/client";
@@ -46,15 +47,15 @@ export default function SearchPage() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Chinese (喜欢), pinyin (xihuan or xǐ huan) or English (hobby)"
-        className="mb-3 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-lg dark:border-slate-600 dark:bg-slate-900"
+        className="mb-3 min-h-12 w-full field px-3 text-lg"
       />
       {loading && <p className="muted">Loading index…</p>}
       {!loading && !index && <p>Courseware not indexed. Copy your files into <code>courseware/</code> and run <code>npm run ingest</code>.</p>}
-      {q && index && <p className="muted mb-2 text-sm">{results.length} slides/pages</p>}
+      {q && index && <p className="muted mb-2 text-sm">{plural(results.length, "slide/page", "slides/pages")}</p>}
       <ul className="space-y-2">
         {results.map((r) => (
           <li key={`${r.p.fileId}-${r.p.n}`}>
-            <Link href={slideHref(r.p.fileId, r.p.n)} className="card block hover:border-red-400">
+            <Link href={slideHref(r.p.fileId, r.p.n)} className="card block pressable hover:bg-slate-50 dark:hover:bg-slate-800/60">
               <div className="text-sm font-semibold">
                 {r.file.label} — {r.file.kind === "pptx" ? "slide" : "page"} {r.p.n} <span className="muted">({r.count}×)</span>
               </div>

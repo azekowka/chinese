@@ -125,7 +125,7 @@ export function QuestionRunner({
   const right = results.filter((r) => r.correct).length;
   return (
     <div>
-      <div className="muted mb-2 flex items-center justify-between text-sm">
+      <div className="muted tnum mb-2 flex items-center justify-between text-sm">
         <span>
           {onNeedMore ? `#${i + 1}` : `${i + 1} / ${list.length}`}
           {feedback === "instant" && results.length > 0 && ` · ${right}/${results.length} right`}
@@ -306,17 +306,17 @@ function MCQView({ q, mode, answered, onAnswer, autoplay, reveal }: ViewProps<MC
               key={o}
               disabled={!!answered}
               onClick={() => onAnswer(o, isAns)}
-              className={`flex min-h-12 items-center gap-2 rounded-lg border px-3 py-2 text-left transition ${
+              className={`pressable flex min-h-12 items-center gap-3 rounded-lg border px-3 py-2 text-left ${
                 show && isAns
                   ? "border-green-500 bg-green-50 dark:bg-green-950"
                   : show && chosen
                     ? "border-red-500 bg-red-50 dark:bg-red-950"
                     : chosen
                       ? "border-slate-500 bg-slate-100 dark:bg-slate-800"
-                      : "border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:hover:bg-slate-800"
+                      : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
               }`}
             >
-              <span className="muted text-xs">{k + 1}</span>
+              <kbd className="tnum hidden h-5 min-w-5 items-center justify-center rounded border border-slate-200 px-1 font-sans text-[11px] text-slate-400 sm:inline-flex dark:border-slate-700">{k + 1}</kbd>
               <span className={q.optionsZh ? "zh text-2xl" : ""}>{o}</span>
             </button>
           );
@@ -376,7 +376,7 @@ function TypeView({ q, mode, answered, onAnswer, autoplay }: ViewProps<TypeIn>) 
           autoCorrect="off"
           spellCheck={false}
           placeholder={q.mode === "digits" ? "e.g. 47" : q.mode === "time" ? "e.g. 7:30" : "e.g. ni3 hao3"}
-          className="min-h-12 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-lg dark:border-slate-600 dark:bg-slate-900"
+          className="min-h-12 flex-1 field px-3 text-lg"
         />
         <button className="btn btn-primary" disabled={!!answered}>
           Check ↵
@@ -413,14 +413,14 @@ function BuildView({ q, answered, onAnswer }: ViewProps<Build>) {
     <div>
       <p className="mb-1 text-sm font-medium">Build the Chinese sentence:</p>
       <p className="mb-3 text-lg font-semibold">{q.prompt}</p>
-      <div className="mb-3 flex min-h-16 flex-wrap items-center gap-2 rounded-lg border-2 border-dashed border-slate-300 p-2 dark:border-slate-600">
+      <div className="mb-3 flex min-h-16 flex-wrap items-center gap-2 rounded-lg bg-slate-50 p-2 shadow-[inset_0_0_0_1px_rgb(15_23_42/0.08)] dark:bg-slate-800/50">
         {picked.length === 0 && <span className="muted text-sm">Tap the tiles in order…</span>}
         {picked.map((k, idx) => (
           <button
             key={idx}
             disabled={!!answered}
             onClick={() => setPicked(picked.filter((_, j) => j !== idx))}
-            className="zh min-h-12 rounded-lg border border-red-300 bg-red-50 px-3 text-2xl dark:border-red-800 dark:bg-red-950"
+            className="pressable zh min-h-12 rounded-lg border border-red-200 bg-red-50 px-3 text-2xl dark:border-red-900 dark:bg-red-950"
           >
             {q.orders[0][k]}
           </button>
@@ -437,8 +437,8 @@ function BuildView({ q, answered, onAnswer }: ViewProps<Build>) {
               e.preventDefault();
               setShowPy(true);
             }}
-            className={`zh flex min-h-12 flex-col items-center rounded-lg border px-3 py-1 text-2xl ${
-              used.has(k) ? "opacity-25" : "border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900"
+            className={`pressable zh flex min-h-12 flex-col items-center rounded-lg border px-3 py-1 text-2xl ${
+              used.has(k) ? "border-transparent opacity-25" : "border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900"
             }`}
           >
             {t}

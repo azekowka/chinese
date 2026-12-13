@@ -108,14 +108,14 @@ export default function MockPage() {
         </ol>
         <label className="mb-2 block text-sm">
           Time limit (minutes):{" "}
-          <input type="number" min={10} max={180} value={minutes} onChange={(e) => setMinutes(Number(e.target.value) || 60)} className="w-20 rounded border border-slate-300 px-2 dark:border-slate-600 dark:bg-slate-900" />
+          <input type="number" min={10} max={180} value={minutes} onChange={(e) => setMinutes(Number(e.target.value) || 60)} className="field tnum min-h-9 w-20 px-2" />
         </label>
         <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
           Characters section:
-          <button className={`btn btn-sm ${charMode === "paper" ? "btn-primary" : ""}`} onClick={() => setCharMode("paper")}>
+          <button className={`btn btn-sm ${charMode === "paper" ? "btn-on" : ""}`} onClick={() => setCharMode("paper")}>
             Paper + self-grade
           </button>
-          <button className={`btn btn-sm ${charMode === "recall" ? "btn-primary" : ""}`} onClick={() => setCharMode("recall")}>
+          <button className={`btn btn-sm ${charMode === "recall" ? "btn-on" : ""}`} onClick={() => setCharMode("recall")}>
             Draw on screen (Recall)
           </button>
         </div>
@@ -203,7 +203,7 @@ export default function MockPage() {
     <div>
       <div className="sticky top-14 z-10 mb-3 flex items-center justify-between rounded-lg bg-slate-900 px-3 py-2 text-white">
         <span className="font-semibold">{section ? section.name : "F. Writing (self-intro)"}</span>
-        <span className="font-mono tabular-nums">
+        <span className="tnum font-semibold">
           ⏱ {Math.floor(left / 60000)}:{String(Math.floor((left % 60000) / 1000)).padStart(2, "0")}
         </span>
         <button className="btn btn-sm text-slate-900" onClick={() => setFinished(true)}>

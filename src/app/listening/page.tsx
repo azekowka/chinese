@@ -52,7 +52,7 @@ export default function ListeningPage() {
             ["pairs", "Minimal pairs (∞)"],
           ] as [Tab, string][]
         ).map(([t, label]) => (
-          <button key={t} className={`btn ${tab === t ? "btn-primary" : ""}`} onClick={() => setTab(t)}>
+          <button key={t} className={`btn ${tab === t ? "btn-on" : ""}`} onClick={() => setTab(t)}>
             {label}
           </button>
         ))}
@@ -65,7 +65,7 @@ export default function ListeningPage() {
           {GEN_KINDS.map((g) => (
             <button
               key={g.kind}
-              className={`btn btn-sm ${kinds.includes(g.kind) ? "btn-primary" : ""}`}
+              className={`btn btn-sm ${kinds.includes(g.kind) ? "btn-on" : ""}`}
               onClick={() => setKinds((k) => (k.includes(g.kind) ? k.filter((x) => x !== g.kind) : [...k, g.kind]))}
             >
               {g.label}

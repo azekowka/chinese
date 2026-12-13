@@ -31,10 +31,10 @@ export default function OralPage() {
     <div>
       <h1 className="page">🗣️ Oral practice</h1>
       <div className="mb-3 flex gap-1">
-        <button className={`btn ${tab === "intro" ? "btn-primary" : ""}`} onClick={() => setTab("intro")}>
+        <button className={`btn ${tab === "intro" ? "btn-on" : ""}`} onClick={() => setTab("intro")}>
           Self-intro builder
         </button>
-        <button className={`btn ${tab === "qa" ? "btn-primary" : ""}`} onClick={() => setTab("qa")}>
+        <button className={`btn ${tab === "qa" ? "btn-on" : ""}`} onClick={() => setTab("qa")}>
           Teacher Q&amp;A
         </button>
       </div>
@@ -58,7 +58,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
     </label>
   );
 }
-const inputCls = "min-h-11 w-full rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-600 dark:bg-slate-900";
+const inputCls = "min-h-11 w-full field px-2";
 
 function Select({ value, onChange, options, placeholder }: { value: string; onChange: (v: string) => void; options: { zh: string; pinyin: string; en: string }[]; placeholder: string }) {
   return (
@@ -111,7 +111,7 @@ function Form({ profile, set }: { profile: Profile; set: (p: Partial<Profile>) =
                   type="number"
                   min={0}
                   max={9}
-                  className="min-h-11 w-16 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-600 dark:bg-slate-900"
+                  className="min-h-11 w-16 field px-2"
                   value={profile.siblings[m]}
                   onChange={(e) => set({ siblings: { ...profile.siblings, [m]: Math.max(0, Math.min(9, Number(e.target.value) || 0)) } })}
                 />

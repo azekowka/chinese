@@ -41,7 +41,7 @@ export default function SettingsPage() {
         <label className="block">
           Chinese voice
           <select
-            className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-600 dark:bg-slate-900"
+            className="mt-1 block min-h-11 w-full field px-2"
             value={s.voiceURI ?? ""}
             onChange={(e) => setSettings({ voiceURI: e.target.value || null })}
           >
@@ -71,7 +71,7 @@ export default function SettingsPage() {
           Exam date & time (China time)
           <input
             type="datetime-local"
-            className="mt-1 block min-h-11 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-600 dark:bg-slate-900"
+            className="mt-1 block min-h-11 field px-2"
             value={s.examTime ?? ""}
             onChange={(e) => setSettings({ examTime: e.target.value || null })}
           />
@@ -105,7 +105,7 @@ export default function SettingsPage() {
             }}
           />
           <button
-            className="btn border-red-400 text-red-700 dark:text-red-300"
+            className="btn text-red-700 dark:text-red-300"
             onClick={() => {
               if (confirm("Reset ALL progress (cards, mistakes, writing, mock results)? Settings are kept.")) {
                 resetProgress();

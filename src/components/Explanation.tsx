@@ -6,17 +6,17 @@ import { SourceButton } from "./SourceButton";
 export function Explanation({ explain, correct, source, lesson }: { explain: Explain; correct: boolean | null; source?: string; lesson?: number | null }) {
   return (
     <div
-      className={`mt-3 rounded-lg border p-3 text-sm ${
+      className={`mt-3 space-y-1 rounded-lg p-3 text-sm ${
         correct === null
-          ? "border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-800"
+          ? "bg-slate-50 shadow-[inset_0_0_0_1px_rgb(15_23_42/0.06)] dark:bg-slate-800/60"
           : correct
-            ? "border-green-300 bg-green-50 dark:border-green-800 dark:bg-green-950"
-            : "border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-950"
+            ? "bg-green-50 shadow-[inset_0_0_0_1px_rgb(22_163_74/0.18)] dark:bg-green-950/50"
+            : "bg-red-50 shadow-[inset_0_0_0_1px_rgb(220_38_38/0.18)] dark:bg-red-950/50"
       }`}
     >
-      {correct !== null && <div className="mb-1 text-base font-semibold">{correct ? "✅ Correct" : "❌ Not quite"}</div>}
+      {correct !== null && <div className="text-base font-semibold">{correct ? "✅ Correct" : "❌ Not quite"}</div>}
       {explain.rule && (
-        <p className="mb-1">
+        <p className="prose-w">
           <span className="font-semibold">Why: </span>
           {explain.rule}
         </p>

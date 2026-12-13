@@ -14,5 +14,6 @@ export function ClientOnly({ children }: { children: React.ReactNode }) {
     () => true,
     () => false,
   );
-  return mounted ? <>{children}</> : <p className="muted py-8 text-center">Loading…</p>;
+  // an empty block, not a "Loading…" flash: pages paint in one go a frame later
+  return mounted ? <>{children}</> : <div className="min-h-[60vh]" aria-busy="true" />;
 }

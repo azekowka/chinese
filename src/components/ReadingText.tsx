@@ -35,7 +35,7 @@ function Sentence({ s, size, defaultPinyin }: { s: string; size: string; default
                   {g.text}
                 </button>
                 {pop === k && (
-                  <span className="absolute left-0 top-full z-20 mt-1 w-max max-w-60 rounded-lg border border-slate-200 bg-white p-2 text-left font-sans text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900">
+                  <span className="raised absolute left-0 top-full z-20 mt-1 w-max max-w-60 rounded-lg bg-white p-2 text-left font-sans text-sm dark:bg-slate-900">
                     <span className="block font-semibold">{g.entry.pinyin}</span>
                     <span className="block">{g.entry.meaning}</span>
                     <span className="muted block text-xs">{g.entry.source}</span>

@@ -45,9 +45,9 @@ export function Nav() {
     setSettings({ lessons: cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k].sort() });
   };
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+    <header className="no-print sticky top-0 z-30 bg-white/90 shadow-[0_1px_0_rgb(15_23_42/0.07)] backdrop-blur-md dark:bg-slate-900/90 dark:shadow-[0_1px_0_rgb(255_255_255/0.08)]">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-3 py-2 sm:flex-nowrap sm:px-6">
-        <Link href="/" className="mr-auto whitespace-nowrap sm:mr-1 text-base font-bold text-red-700 dark:text-red-400">
+        <Link href="/" className="mr-auto whitespace-nowrap text-base font-bold tracking-tight text-red-700 sm:mr-1 dark:text-red-400">
           CLC1101 <span className="zh">期末</span>
         </Link>
         <div className="order-last flex w-full items-center gap-1 sm:order-none sm:w-auto sm:flex-1">
@@ -57,10 +57,10 @@ export function Nav() {
               key={l.key}
               onClick={() => toggleLesson(l.key)}
               aria-pressed={settings.lessons.includes(l.key)}
-              className={`min-h-11 min-w-11 flex-1 rounded-md border px-2 text-sm font-semibold sm:min-h-9 sm:min-w-9 sm:flex-none sm:text-xs ${
+              className={`pressable tnum min-h-11 min-w-11 flex-1 rounded-md px-2 text-sm font-semibold sm:min-h-9 sm:min-w-9 sm:flex-none sm:text-xs ${
                 settings.lessons.includes(l.key)
-                  ? "border-red-700 bg-red-700 text-white"
-                  : "border-slate-300 text-slate-600 dark:border-slate-600 dark:text-slate-300"
+                  ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
               }`}
               title="Lesson filter (none selected = all lessons)"
             >
