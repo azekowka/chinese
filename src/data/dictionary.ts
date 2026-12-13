@@ -76,8 +76,10 @@ function addUnits(units: Unit[]) {
   // A span may not start with a light "bu" (only valid inside A-不-A).
   for (let a = 0; a < units.length; a++) {
     if (units[a].h === "不" && units[a].p === "bu") continue;
-    for (let b = a + 2; b <= units.length; b++) {
+    for (let b = a + 1; b <= units.length; b++) {
       const span = units.slice(a, b);
+      // ≥ 2 characters (an erhua unit like 玩儿 already counts as two)
+      if (span.reduce((n, u) => n + Array.from(u.h).length, 0) < 2) continue;
       const key = span.map((u) => u.h).join("");
       if (!multi.has(key)) multi.set(key, span.map((u) => u.p));
     }

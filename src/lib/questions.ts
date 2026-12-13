@@ -432,12 +432,15 @@ export function placementQuestions(): MCQ[] {
       }
     });
     opts.add(it.answer);
+    // only one vowel (ni, shu, nü): the mark position is fixed, so ask for the right tone instead
+    const single = opts.size < 2;
+    if (single) for (const t of [1, 2, 3, 4]) opts.add(placementByRule(letters, t));
     return {
       kind: "mcq",
       id: `place-${i + 1}`,
       module: "pinyin",
       lesson: null,
-      prompt: `Where does the tone mark go? "${letters}", tone ${it.tone}`,
+      prompt: single ? `Write "${letters}" with tone ${it.tone}` : `Where does the tone mark go? "${letters}", tone ${it.tone}`,
       options: shuffle([...opts]),
       answer: it.answer,
       explain: { rule: TONE_MARK_RULE, pinyin: it.answer },

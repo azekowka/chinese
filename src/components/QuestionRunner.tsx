@@ -50,13 +50,9 @@ export function QuestionRunner({
   const [current, setCurrent] = useState<Result | null>(null);
   const [done, setDone] = useState(false);
 
-  useEffect(() => {
-    setList(questions);
-    setI(0);
-    setResults([]);
-    setCurrent(null);
-    setDone(false);
-  }, [questions]);
+  // The question list is fixed for the life of this runner. Parents reset it by
+  // changing `key` (not by passing a new array): pages often rebuild their array
+  // when progress changes, and that must not restart a session mid-way.
 
   const q = list[i];
   const live = useRef({ results, i, list, current });
@@ -163,7 +159,7 @@ export function Summary({ results, onRetry }: { results: Result[]; onRetry: (wro
       </h2>
       {wrong.length > 0 ? (
         <>
-          <p className="muted mt-1 text-sm">Misses were added to the ❌ Mistakes deck.</p>
+          <p className="muted mt-1 text-sm">Answered misses were added to the ❌ Mistakes deck.</p>
           <button className="btn btn-primary mt-3" onClick={() => onRetry(wrong)}>
             Retry the {wrong.length} wrong item{wrong.length > 1 ? "s" : ""}
           </button>
@@ -172,15 +168,17 @@ export function Summary({ results, onRetry }: { results: Result[]; onRetry: (wro
               <li key={k} className="border-t border-slate-200 pt-3 dark:border-slate-700">
                 <p className="font-medium">{describe(r.q)}</p>
                 <p className="text-sm">
-                  Your answer: <span className="zh">{r.given || "—"}</span>
+                  Your answer: <span className="zh">{r.given || "— (not answered)"}</span>
                 </p>
                 <Explanation explain={r.q.explain} correct={null} source={r.q.source} lesson={r.q.lesson} />
               </li>
             ))}
           </ul>
         </>
-      ) : (
+      ) : results.length ? (
         <p className="mt-2">Perfect! 🎉</p>
+      ) : (
+        <p className="muted mt-2">No answers yet.</p>
       )}
     </div>
   );
@@ -298,7 +296,7 @@ function MCQView({ q, mode, answered, onAnswer, autoplay, reveal }: ViewProps<MC
           {!q.audio && answered && <Speak2 text={q.promptZh} />}
         </div>
       )}
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {q.options.map((o, k) => {
           const isAns = o === q.answer;
           const chosen = answered?.given === o;
@@ -432,6 +430,7 @@ function BuildView({ q, answered, onAnswer }: ViewProps<Build>) {
         {tiles.map(({ t, k }) => (
           <button
             key={k}
+            data-tile
             disabled={used.has(k) || !!answered}
             onClick={() => setPicked([...picked, k])}
             onContextMenu={(e) => {

@@ -16,7 +16,7 @@ export default function TrapsPage() {
   return (
     <div>
       <div className="no-print mb-3 flex flex-wrap items-center gap-2">
-        <h1 className="flex-1 text-2xl font-bold">📋 Cheat sheet / Traps</h1>
+        <h1 className="min-w-[14rem] flex-1 text-2xl font-bold">📋 Cheat sheet / Traps</h1>
         <button className="btn" onClick={() => setQuiz((q) => !q)}>
           {quiz ? "Hide" : "🎯 Traps quiz"}
         </button>

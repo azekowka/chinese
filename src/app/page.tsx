@@ -68,7 +68,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="card grid gap-3 sm:grid-cols-2">
+      <section className="card grid grid-cols-1 gap-3 sm:grid-cols-2">
         <ProgressBar label="✍️ Characters you can write" value={written} max={20} />
         <ProgressBar label="🃏 Cards mastered (box ≥ 4)" value={mastered} max={cards.length} />
         <ProgressBar label="🧩 Grammar accuracy" value={g.right} max={g.total} detail={g.pct === null ? "no answers yet" : `${g.pct}% of ${g.total}`} />

@@ -45,13 +45,13 @@ export default function FlashcardsPage() {
           </button>
         ))}
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {visible.map((d) => {
           const due = d.cards.filter((c) => p.cards[c.id] && p.cards[c.id].due <= now).length;
           const fresh = d.cards.filter((c) => !p.cards[c.id]).length;
           const mastered = d.cards.filter((c) => isMastered(p.cards[c.id])).length;
           return (
-            <button key={d.id} onClick={() => setDeckId(d.id)} className="card text-left hover:border-red-400">
+            <button key={d.id} onClick={() => setDeckId(d.id)} className="card min-w-0 text-left hover:border-red-400">
               <div className="font-semibold">{d.title}</div>
               <div className="muted text-sm">
                 {d.cards.length} cards · {due} due · {fresh} new · {mastered} mastered

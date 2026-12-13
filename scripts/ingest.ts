@@ -84,8 +84,10 @@ async function main() {
   if (all.some((f) => /\.pptx$/i.test(f)))
     console.log(soffice ? `LibreOffice found (${soffice}): PPTX will also be converted to PDF.` : "LibreOffice not found: skipping PPTX → PDF conversion (text viewer still works).");
 
-  // stable order: known files first in prompt order, then the rest
-  all.sort((a, b) => a.localeCompare(b));
+  // stable order; among identical copies the first one is kept, so names
+  // without a "(1)" download suffix sort before their suffixed copies
+  const dlSuffix = (f: string) => (/\s*\(\d+\)(?=\.[a-z0-9]+$)/i.test(path.basename(f)) ? 1 : 0);
+  all.sort((a, b) => dlSuffix(a) - dlSuffix(b) || a.localeCompare(b));
   fs.rmSync(MEDIA, { recursive: true, force: true });
 
   for (const abs of all) {
@@ -179,6 +181,11 @@ async function main() {
   const presentNorm = new Set([...files.map((f) => normalizeName(f.name)), ...duplicates.map((d) => normalizeName(path.basename(d.skipped)))]);
   const missing = KNOWN_FILES.filter((k) => !presentNorm.has(normalizeName(k.name))).map((k) => (k.folder ? `${k.folder}/${k.name}` : k.name));
 
+  // drop converted PDFs of files that are gone or changed
+  if (fs.existsSync(CONVERTED)) {
+    const keep = new Set(files.map((f) => f.convertedPdf).filter(Boolean));
+    for (const f of fs.readdirSync(CONVERTED)) if (!keep.has(f)) fs.rmSync(path.join(CONVERTED, f), { recursive: true, force: true });
+  }
   const index: CwIndex = { generatedAt: new Date().toISOString(), files, pages, missing, duplicates, warnings };
   fs.writeFileSync(path.join(DATA, "courseware-index.json"), JSON.stringify(index));
   fs.writeFileSync(path.join(DATA, "ingest-report.json"), JSON.stringify({ ...index, pages: undefined }, null, 2));

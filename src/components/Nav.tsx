@@ -46,18 +46,18 @@ export function Nav() {
   };
   return (
     <header className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-      <div className="mx-auto flex max-w-5xl items-center gap-2 px-3 py-2 sm:px-6">
-        <Link href="/" className="mr-1 whitespace-nowrap text-base font-bold text-red-700 dark:text-red-400">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-3 py-2 sm:flex-nowrap sm:px-6">
+        <Link href="/" className="mr-auto whitespace-nowrap sm:mr-1 text-base font-bold text-red-700 dark:text-red-400">
           CLC1101 <span className="zh">期末</span>
         </Link>
-        <div className="flex flex-1 items-center gap-1 overflow-x-auto">
-          <span className="muted hidden text-xs sm:inline">Lessons:</span>
+        <div className="order-last flex w-full items-center gap-1 sm:order-none sm:w-auto sm:flex-1">
+          <span className="muted shrink-0 text-xs">Lessons:</span>
           {LESSON_FILTERS.map((l) => (
             <button
               key={l.key}
               onClick={() => toggleLesson(l.key)}
               aria-pressed={settings.lessons.includes(l.key)}
-              className={`min-h-9 min-w-9 rounded-md border px-2 text-xs font-semibold ${
+              className={`min-h-11 min-w-11 flex-1 rounded-md border px-2 text-sm font-semibold sm:min-h-9 sm:min-w-9 sm:flex-none sm:text-xs ${
                 settings.lessons.includes(l.key)
                   ? "border-red-700 bg-red-700 text-white"
                   : "border-slate-300 text-slate-600 dark:border-slate-600 dark:text-slate-300"
