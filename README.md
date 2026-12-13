@@ -12,12 +12,17 @@ A local study app for the CLC1101 Introductory Chinese final, covering Lessons 1
 - If audio doesn't work: install a Chinese (Simplified) voice (see the banner), or use Chrome.
 - Recommended order tonight: follow the Home → Tonight's Plan buttons.
 
+## Deploying (Vercel)
+
+Nothing extra is needed: `build` downloads/indexes the courseware, and `next.config.ts` bundles `courseware/` and `data/` into the API routes.
+
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `npm install` | Install dependencies |
 | `npm run fetch-courseware -- "<Drive folder link>"` | Download a publicly shared Google Drive folder into `courseware/` (PDF/PPTX only, keeps subfolders, skips identical duplicates, safe to re-run). The link is never stored in the repo |
+| `npm run prepare-data` | What `dev` and `build` run first: bundles stroke data, downloads the course Drive folder into `courseware/` if it is empty, and indexes it if the index is missing or older than the files |
 | `npm run ingest` | Index `courseware/` (PPTX/PDF text, notes, images and audio). Writes `data/courseware-index.json`, refreshes the auto part of `DATA_REVIEW.md`, and writes the courseware cross-check to `data/courseware-review.md` (git-ignored: it quotes your course files) |
 | `npm run dev` | Start the app at http://localhost:3000 (copies the hanzi-writer stroke data into `public/hanzi/` first) |
 | `npm test` | Run the Vitest QA suite. It also refreshes `DATA_REVIEW.md` |

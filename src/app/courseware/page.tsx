@@ -16,12 +16,10 @@ export default function CoursewarePage() {
         <div className="card border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950">
           <p className="font-semibold">⚠️ Missing courseware — not indexed yet.</p>
           <p className="mt-2 text-sm">
-            The app works on its built-in data, but to see your slides: copy your Blackboard files into <code>courseware/</code> in the project folder (keep
-            the sub-folders <code>class ppts/</code> and <code>useful stuff for final from teacher/</code>), then run:
+            The app works on its built-in data. Your slides are downloaded and indexed automatically by <code>dev</code> and <code>build</code> (including on Vercel). To do
+            it by hand, run:
           </p>
-          <pre className="mt-2 overflow-x-auto rounded bg-slate-900 p-2 text-sm text-slate-100">npm run ingest</pre>
-          <p className="mt-2 text-sm">Files in a Google Drive folder shared as &quot;Anyone with the link&quot;? Download them first with:</p>
-          <pre className="mt-2 overflow-x-auto rounded bg-slate-900 p-2 text-sm text-slate-100">npm run fetch-courseware -- &quot;&lt;folder link&gt;&quot;</pre>
+          <pre className="mt-2 overflow-x-auto rounded bg-slate-900 p-2 text-sm text-slate-100">pnpm prepare-data</pre>
           <p className="mt-2 text-sm">Expected files:</p>
           <ul className="muted mt-1 list-disc pl-5 text-xs">
             {KNOWN_FILES.map((k) => (
