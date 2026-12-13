@@ -6,7 +6,7 @@ import { parsePptx, detectPart, extractParagraphs } from "@/lib/courseware/parse
 import { matchKnown, normalizeName, KNOWN_FILES } from "@/lib/courseware/catalog";
 import { coverage } from "@/lib/coverage";
 import { corpusText } from "@/data/corpus";
-import { buildAutoSection } from "@/qa/review";
+import { buildCoursewareSection } from "@/qa/review";
 import type { CwIndex } from "@/lib/courseware/types";
 
 const slideXml = (paras: string[]) =>
@@ -85,8 +85,8 @@ describe("coverage", () => {
 
 const indexPath = path.join(process.cwd(), "data", "courseware-index.json");
 describe("QA 6 — courseware cross-check", () => {
-  it.runIf(fs.existsSync(indexPath))("cross-check runs over the real index (results in DATA_REVIEW.md)", () => {
-    const s = buildAutoSection();
+  it.runIf(fs.existsSync(indexPath))("cross-check runs over the real index (results in data/courseware-review.md)", () => {
+    const s = buildCoursewareSection();
     expect(s).toContain("## B. Courseware cross-check");
     expect(s).toContain("### B1.");
     expect(s).toContain("### B2.");

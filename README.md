@@ -18,7 +18,7 @@ A local study app for the CLC1101 Introductory Chinese final, covering Lessons 1
 |---|---|
 | `npm install` | Install dependencies |
 | `npm run fetch-courseware -- "<Drive folder link>"` | Download a publicly shared Google Drive folder into `courseware/` (PDF/PPTX only, keeps subfolders, skips identical duplicates, safe to re-run). The link is never stored in the repo |
-| `npm run ingest` | Index `courseware/` (PPTX/PDF text, notes, images and audio). Writes `data/courseware-index.json` and refreshes the auto part of `DATA_REVIEW.md` |
+| `npm run ingest` | Index `courseware/` (PPTX/PDF text, notes, images and audio). Writes `data/courseware-index.json`, refreshes the auto part of `DATA_REVIEW.md`, and writes the courseware cross-check to `data/courseware-review.md` (git-ignored: it quotes your course files) |
 | `npm run dev` | Start the app at http://localhost:3000 (copies the hanzi-writer stroke data into `public/hanzi/` first) |
 | `npm test` | Run the Vitest QA suite. It also refreshes `DATA_REVIEW.md` |
 | `npm run review` | Regenerate only the auto section of `DATA_REVIEW.md` |

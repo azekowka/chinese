@@ -6,6 +6,7 @@ next-env.d.ts
 /courseware/
 data/courseware-index.json
 data/ingest-report.json
+data/courseware-review.md
 data/media/
 data/converted/
 # generated from hanzi-writer-data at predev/prebuild
