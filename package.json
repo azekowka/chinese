@@ -1,0 +1,37 @@
+{
+  "name": "clc1101-final-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "tsx scripts/copy-hanzi.ts",
+    "dev": "next dev",
+    "prebuild": "tsx scripts/copy-hanzi.ts",
+    "build": "next build",
+    "start": "next start",
+    "ingest": "tsx scripts/ingest.ts",
+    "review": "tsx scripts/review.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jszip": "^3.10.2",
+    "pinyin-pro": "^3.29.5",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "unpdf": "^3.1.0",
+    "vitest": "^5.1.2"
+  }
+}

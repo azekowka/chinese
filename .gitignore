@@ -1,0 +1,13 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+# The student's own Blackboard files and everything extracted from them
+courseware/
+data/courseware-index.json
+data/ingest-report.json
+data/media/
+data/converted/
+# generated from hanzi-writer-data at predev/prebuild
+public/hanzi/
+tsconfig.tsbuildinfo
