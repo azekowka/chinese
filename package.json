@@ -3,16 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "predev": "tsx scripts/copy-hanzi.ts",
-    "dev": "next dev",
-    "prebuild": "tsx scripts/copy-hanzi.ts",
-    "build": "next build",
+    "dev": "tsx scripts/copy-hanzi.ts && tsx scripts/fetch-courseware.ts --if-missing --soft && tsx scripts/ingest.ts --if-stale && next dev",
+    "build": "tsx scripts/copy-hanzi.ts && tsx scripts/fetch-courseware.ts --if-missing --soft && tsx scripts/ingest.ts --if-stale && next build",
     "start": "next start",
     "fetch-courseware": "tsx scripts/fetch-courseware.ts",
     "ingest": "tsx scripts/ingest.ts",
     "review": "tsx scripts/review.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepare-data": "tsx scripts/copy-hanzi.ts && tsx scripts/fetch-courseware.ts --if-missing --soft && tsx scripts/ingest.ts --if-stale"
   },
   "dependencies": {
     "hanzi-writer": "^3.7.3",

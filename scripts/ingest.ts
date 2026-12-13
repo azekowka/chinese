@@ -67,7 +67,23 @@ async function pdfPages(buf: Buffer): Promise<string[]> {
   return Array.isArray(text) ? text : [text];
 }
 
+/** --if-stale: skip when the index is newer than every courseware file. */
+function indexIsFresh(): boolean {
+  const idx = path.join(DATA, "courseware-index.json");
+  if (!fs.existsSync(idx) || !fs.existsSync(CW)) return false;
+  const t = fs.statSync(idx).mtimeMs;
+  return walk(CW).every((f) => fs.statSync(f).mtimeMs <= t);
+}
+
 async function main() {
+  if (process.argv.includes("--if-stale") && indexIsFresh()) {
+    console.log("courseware index is up to date.");
+    return;
+  }
+  if (process.argv.includes("--if-stale") && !fs.existsSync(CW)) {
+    console.log("No courseware/ folder: nothing to index.");
+    return;
+  }
   console.log("CLC1101 courseware ingest\n");
   if (!fs.existsSync(CW)) {
     console.log(`No courseware/ folder found at ${CW}.`);

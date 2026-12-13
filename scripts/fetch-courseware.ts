@@ -1,29 +1,30 @@
 /**
- * npm run fetch-courseware -- <Google Drive folder link>
- *
- * Downloads a *publicly shared* Google Drive folder into courseware/,
+ * Downloads the course's publicly shared Google Drive folder into courseware/,
  * keeping its subfolder names (e.g. "class ppts", "useful stuff for final
  * from teacher"). Only .pdf and .pptx files are fetched — that is all
  * `npm run ingest` reads. Files that are already there with the same bytes
  * are skipped, so it is safe to run again. Byte-identical duplicates inside
  * the Drive folder are downloaded once.
  *
- * The link is passed on the command line on purpose: it is never stored in
- * the repository.
+ * Runs automatically before `dev` and `build` (so Vercel and any fresh clone
+ * get the files with no extra step). The folder link below is public on
+ * purpose. Override it with a link argument or COURSEWARE_DRIVE_URL.
+ *
+ *   --if-missing  do nothing when courseware/ already has PDF/PPTX files
+ *   --soft        never fail the build: warn and exit 0 if Drive is unreachable
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { resolveInside } from "../src/lib/courseware/safePath";
 
+const DEFAULT_FOLDER = "https://drive.google.com/drive/folders/1wkddsbPLr8JW8coNY0rSBP6iZsJkSnk6";
 const ROOT = path.join(process.cwd(), "courseware");
+const flags = new Set(process.argv.slice(2).filter((a) => a.startsWith("--")));
+const linkArg = process.argv.slice(2).find((a) => !a.startsWith("--"));
 const WANTED = /\.(pdf|pptx)$/i;
 
-function folderId(arg: string | undefined): string {
-  if (!arg) {
-    console.error("Usage: npm run fetch-courseware -- <Google Drive folder link or id>");
-    process.exit(1);
-  }
+function folderId(arg: string): string {
   const m = arg.match(/folders\/([A-Za-z0-9_-]{10,})/) ?? arg.match(/[?&]id=([A-Za-z0-9_-]{10,})/) ?? arg.match(/^([A-Za-z0-9_-]{10,})$/);
   if (!m) {
     console.error(`Not a Google Drive folder link: ${arg}`);
@@ -133,8 +134,17 @@ async function walk(id: string, rel: string, seen: Set<string>, stats: Stats) {
   }
 }
 
+function hasCourseware(dir: string): boolean {
+  if (!fs.existsSync(dir)) return false;
+  return fs.readdirSync(dir, { withFileTypes: true }).some((e) => (e.isDirectory() ? hasCourseware(path.join(dir, e.name)) : WANTED.test(e.name)));
+}
+
 async function main() {
-  const id = folderId(process.argv[2]);
+  if (flags.has("--if-missing") && hasCourseware(ROOT)) {
+    console.log("courseware/ already has files, not downloading.");
+    return;
+  }
+  const id = folderId(linkArg ?? process.env.COURSEWARE_DRIVE_URL ?? DEFAULT_FOLDER);
   console.log("Fetching the shared Drive folder into courseware/ …\n");
   const stats: Stats = { downloaded: 0, unchanged: 0, duplicates: 0, skipped: 0, failed: 0 };
   await walk(id, "", new Set(), stats);
@@ -147,5 +157,9 @@ async function main() {
 
 main().catch((e) => {
   console.error(`\nFailed: ${(e as Error).message}`);
+  if (flags.has("--soft")) {
+    console.error("Continuing without courseware (the app still works on its built-in data).");
+    return;
+  }
   process.exit(1);
 });
